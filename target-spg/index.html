@@ -232,27 +232,38 @@ function detailHTML(k){
     var ul=up['2026-'+('0'+(km+1)).slice(-2)],items=ul&&ul.i||[];
     function nz(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'')}var FKM=['BL201PL','BL221WDAP','BL301PLP','BL53PIL','CC200K','CC300','EI2002CB','KAS1401XPL','KAS1601XPL','KAS1602KPL','KAS1697DRW','KAS1698MSW','KAS16KPW','KAW1662PLBK','KG512SSCA','KGP02GC','KI101GB','KST183','MCG172BK','MCM312TS','MCM508SBCDG','MCM751SBC','MCM812SBC','MJG202BK','WDM100'];
     function pt(v){return String(Math.round(v*1000)/10).replace('.',',')+'%'}
+    /* KPI per barang */
+    var ada=all.some(function(r){return r[0]===km&&r[5]}),ob=ul&&ul.b||{},kosong=0;
+    function kn2(c){c=nz(c);var m=/^(PB\d+)(BITK|KBIT|BIT|K)$/.exec(c);return m?m[1]:c}
+    function kel(l){l=nz(l);return /REU/.test(l)?/^REU/:/RES$/.test(l)?/^RES/:/SEH$/.test(l)?/^SEH/:/HEATER/.test(l)?/^(REU|RES|SEH)/:/HOB/.test(l)?/^RB/:/HOOD/.test(l)?/^RH/:null}
+    function rinci(b){return items.some(function(it){return it[1]===b})}
+    /* omset satu baris KPI; null = belum bisa dihitung */
+    function omsetBaris(x){var sm=kr.filter(function(y){return y[0]===x[0]}),b=ob[x[0]]||0,sp=(ul&&ul.s||{})[x[0]];if(!ada||sm.length<2||!b||sp&&sp.length===sm.length)return x[3];
+      var k=kel(x[1]),tot=0,bag=0;items.forEach(function(it){if(it[1]===x[0]){tot+=it[4];if(k&&k.test(nz(it[0])))bag+=it[4]}});return k&&tot>0?bag/tot*b:null}
     var sk=0,bs=0,rows=kr.map(function(x){
-      var p=x[2]?x[3]/x[2]:0,tq=typeof x[5]==='number'?x[5]:0,tp=String(x[6]||x[5]||''),fo=null,fq=null,pf=null;
+      var om=omsetBaris(x),blm=false;
+      var p=x[2]&&om?om/x[2]:0,tq=typeof x[5]==='number'?x[5]:0,tp=String(x[6]||x[5]||''),fo=null,fq=null,pf=null;
       var kp=tq?'qty '+tq+(x[6]?' · '+x[6]:''):(x[5]||x[6]||'–');
       if(items.length){
         if(tq>0||/SEH/i.test(tp)){
-          var ms=tp.split(/[&,]|\//).map(nz).filter(function(s){return s&&s!=='RES'});fo=0;fq=0;
-          items.forEach(function(it){if(it[1]!==x[0])return;var c=nz(it[0]);if(ms.some(function(m){return c===m||(m.length>5&&c.indexOf(m)===0)})){fq+=it[3];fo+=it[4]}});
-          pf=tq?fq/tq:(x[4]?fo/x[4]:null);
+          var sr=/SEH\/RES/i.test(tp),ms=tp.split(/[&,]|\//).map(kn2).filter(function(s){return s});fo=0;fq=0;
+          items.forEach(function(it){var c=kn2(it[0]);if(sr?/^(SEH|RES)/.test(c):ms.some(function(m){return c===m||(m.length>5&&c.indexOf(m)===0)})){fq+=it[3];fo+=it[4]}});
+          if(!fq&&ob[x[0]]&&!rinci(x[0])){fo=fq=null;blm=true}else pf=tq?fq/tq:(x[4]?fo/x[4]:null);
         }else if(/NANOAL|SETRIKA/i.test(String(x[5]))){
           fo=0;fq=0;var q4=km>=9;items.forEach(function(it){if(it[1]!==x[0])return;var c=nz(it[0]),ok=q4?FKM.some(function(f){return c.indexOf(f)===0}):/SETRIKA|NANOAL/i.test(it[2]);if(ok){fo+=it[4];fq+=it[3]}});
-          pf=x[4]?fo/x[4]:null;
+          pf=x[4]?fo/x[4]:null;if(ob[x[0]]&&!rinci(x[0]))blm=true;
         }
       }
-      var sc=Math.min(1,pf!==null?pf:p);if(x[7]){sk+=x[7]*sc;bs+=x[7]}
+      var perBarang=tq>0||/SEH/i.test(tp)||/NANOAL|SETRIKA/i.test(String(x[5]));if(ada&&(perBarang?!items.length:om===null))blm=true;if(blm)kosong++;
+      var sc=Math.min(1,pf!==null?pf:p);if(x[7]&&!blm){sk+=x[7]*sc;bs+=x[7]}
       var kn,tg,ca;
       if(tq){kn=tp;tg=tq+' unit';ca=fq===null?'–':fq+' unit'}
       else if(/NANOAL|SETRIKA/i.test(String(x[5]))){kn=String(x[5]);tg=x[4]?rp(x[4]):'–';ca=fo===null?'–':rp(fo)+' ('+fq+' unit)'}
       else if(/SEH/i.test(tp)){kn=tp;tg=x[4]?rp(x[4]):'–';ca=fo===null?'–':rp(fo)+' ('+fq+' unit)'}
-      else{kn='Omset '+x[1];tg=rp(x[2]);ca=x[3]?rp(x[3]):'–'}
-      return '<tr><td style="white-space:normal;min-width:130px">'+esc(kn)+'</td><td>'+esc(tg)+'</td><td>'+esc(ca)+'</td><td style="color:'+stc(sc)+';font-weight:700">'+(items.length||x[3]?pt(sc):'–')+'</td><td>'+(x[7]?pt(x[7]):'–')+'</td></tr>'}).join('');
-    h+='<p class="h">KPI dan bobot dari file target. '+(items.length?'Capai dihitung dari penjualan yang Anda unggah. % dibatasi 100%; brand tanpa KPI khusus dinilai dari omset brand.':'Capai KPI muncul setelah penjualan bulan ini diunggah.')+'</p><div class="tw"><table><thead><tr><th>KPI</th><th>Target</th><th>Capai</th><th>%</th><th>Bobot</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+      else{kn='Omset '+x[1];tg=rp(x[2]);ca=om?rp(om):'–'}
+      if(blm)ca='belum bisa dihitung';
+      return '<tr><td style="white-space:normal;min-width:130px">'+esc(kn)+'</td><td>'+esc(tg)+'</td><td'+(blm?' style="white-space:normal;color:var(--fg2)"':'')+'>'+esc(ca)+'</td><td style="color:'+(blm?'var(--fg2)':stc(sc))+';font-weight:700">'+(blm?'–':items.length||x[3]?pt(sc):'–')+'</td><td>'+(x[7]?pt(x[7]):'–')+'</td></tr>'}).join('');
+    h+='<p class="h">KPI dan bobot dari file target. '+(items.length?'Capai dihitung dari penjualan yang Anda unggah. % dibatasi 100%; brand tanpa KPI khusus dinilai dari omset brand.':ada?'Data '+esc(MF[km])+' untuk SPG ini hanya berisi total omset per brand, tanpa rincian barang. Jadi KPI per barang belum bisa dihitung.':'Capai KPI muncul setelah penjualan bulan ini diunggah.')+(items.length&&kosong?' Baris yang belum bisa dihitung tidak masuk ke skor, karena rincian barangnya belum ada.':'')+'</p><div class="tw"><table><thead><tr><th>KPI</th><th>Target</th><th>Capai</th><th>%</th><th>Bobot</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
     if(items.length)h+='<p class="h" style="margin-top:8px">Skor KPI '+esc(MF[km])+': <b style="color:'+stc(bs?sk/bs:0)+'">'+(bs?(sk/bs*100).toFixed(1).replace('.',','):'–')+'%</b> (bobot x %, bobot terhitung '+Math.round(bs*100)+'%). Perkiraan, belum laporan resmi.</p>';
   }else{
     h+='<p class="h">KPI belum ada untuk bulan ini. KPI tersedia untuk Juli sampai Desember 2026.</p>';
