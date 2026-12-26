@@ -19,10 +19,11 @@
 #mskA{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;color:inherit;font-size:14px}#mskA.utama{min-height:50px;margin-top:0;padding:0 28px;border-radius:25px;background:#1a4fd0;color:#fff;font-size:17px;font-weight:600;text-decoration:none}#mskA[hidden]{display:none}
 #msk .put{width:28px;height:28px;margin:0 auto 14px;border:3px solid #c3cede;border-top-color:#1a4fd0;border-radius:50%;animation:p 1s linear infinite}@keyframes p{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){#msk .put{animation:none}}
 #akn{max-width:1500px;margin:0 auto;padding:10px 16px calc(96px + env(safe-area-inset-bottom));font-size:14px;color:var(--t2,#56637b)}#akn button{font:inherit;border:0;background:none;color:var(--ak,#1a4fd0);padding:12px 6px;cursor:pointer}
+#tahu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:1500px;margin:0 auto;padding:10px 16px;background:var(--akl,#e6edfd);color:var(--tx,#14213d);font-size:15px}#tahu button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ak,#1a4fd0);color:var(--pn,#fff);cursor:pointer}
 @media (prefers-color-scheme:dark){body,#msk{background:#070f26;color:#e9eefa}#msk p{color:#a3b1cd}#msk button{background:#0f1a38;color:#e9eefa;border-color:#36487a}}</style>
 </head>
 <body>
-<div id="msk" role="dialog" aria-label="Masuk"><div><div class="put" id="mskP" aria-hidden="true"></div><h1>Dashboard Makassar</h1><p id="mskT" role="status">Membuka...</p><div id="mskG"></div><a id="mskA" href="https://accounts.google.com/" hidden>Masuk dengan Google</a><button type="button" id="mskU" hidden>Coba lagi</button><p id="mskC" hidden style="margin:18px 0 0;font-size:14px">Nama Anda dan jam membuka aplikasi ini dicatat.</p></div></div>
+<div id="msk" role="dialog" aria-label="Masuk"><div><div class="put" id="mskP" aria-hidden="true"></div><h1>Dashboard Makassar</h1><p id="mskT" role="status">Membuka...</p><div id="mskG"></div><a id="mskA" href="https://accounts.google.com/" hidden>Masuk dengan Google</a><button type="button" id="mskU" hidden>Coba lagi</button><p id="mskC" hidden style="margin:18px 0 0;font-size:14px">Nama dan jam Anda membuka aplikasi ini dicatat.</p></div></div>
 <script>/* jembatan.js: pengganti sambungan Claude. Dashboard tetap memanggil get_values, update_values, dan simpan berkas seperti biasa;
    di sini panggilannya diteruskan ke Apps Script, dan data bawaan dibuka dengan kunci yang dikirim server untuk akun ini. */
 window.__buatJembatan=function(P){
@@ -84,7 +85,7 @@ var API_URL='https://script.google.com/macros/s/AKfycbyBaB7lszxppRMwwF3z6DZCukCC
 var $=function(i){return document.getElementById(i)},LS={get:function(k){try{return JSON.parse(localStorage.getItem('dgbapp.'+k))}catch(e){return null}},set:function(k,v){try{v==null?localStorage.removeItem('dgbapp.'+k):localStorage.setItem('dgbapp.'+k,JSON.stringify(v))}catch(e){}}};
 var HP=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,LEWAT=HP||/Android/.test(navigator.userAgent)&&!!window.matchMedia&&matchMedia('(display-mode:standalone)').matches;
 var sesi=LS.get('sesi'),izin=null,terpasang=false,tungguMasuk=null,ambilan={},ulangi=null;
-function layar(t,o){o=o||{};$('msk').hidden=false;$('mskT').textContent=t;$('mskP').hidden=!o.putar;$('mskG').hidden=!o.google||LEWAT;$('mskA').hidden=!o.google;$('mskU').hidden=!o.ulang;$('mskC').hidden=!o.google;if(o.google&&!LEWAT)tombolGoogle()}
+function layar(t,o){o=o||{};$('msk').hidden=false;$('mskT').textContent=t;$('mskP').hidden=!o.putar;$('mskG').hidden=!o.google||LEWAT;$('mskA').hidden=!o.google;$('mskU').hidden=!o.ulang;$('mskC').hidden=!o.google;if(o.google&&!LEWAT)tombolGoogle();if(o.google)setTimeout(function(){if(!$('msk').hidden&&!$('mskC').hidden)LS.set('tahu',1)},3000)}
 /* ---- server ---- */
 var jeda=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 async function kirim(isi){for(var n=0;;n++){try{var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(isi)});var j=await r.json();if(j.kode!=='GAGAL'||n>=2)return j}catch(e){if(n>=3)throw {code:'server_unavailable'}}await jeda([1000,2500,5000][n])}}
@@ -112,7 +113,7 @@ function tombolGoogle(){var isi=function(){if(!window.google||!google.accounts||
 /* bila login selesai di jendela lain milik aplikasi ini (iPhone bisa membuka Google di lembar terpisah), layar ini ikut masuk */
 function ikutMasuk(){var s=LS.get('sesi');if(s&&s!==sesi&&!$('msk').hidden&&!$('mskA').hidden){sesi=s;masuk({sesi:s})}}
 document.addEventListener('visibilitychange',ikutMasuk);window.addEventListener('focus',ikutMasuk);window.addEventListener('storage',ikutMasuk);
-function bersih(){try{Object.keys(localStorage).forEach(function(k){if(/^dgb(app)?\./.test(k))localStorage.removeItem(k)})}catch(e){}}
+function bersih(){try{Object.keys(localStorage).forEach(function(k){if(/^dgb(app)?\./.test(k)&&k!=='dgbapp.tahu')localStorage.removeItem(k)})}catch(e){}}
 function keluar(t){bersih();if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();if(terpasang){try{sessionStorage.setItem('dgbapp.pesan',t||'')}catch(e){}location.reload();return}sesi=null;layar(t||'Masuk dengan akun Google yang sudah didaftarkan.',{google:true})}
 async function masuk(dengan){layar('Memeriksa akun...',{putar:true});var j;try{j=await kirim(Object.assign({aksi:'masuk'},dengan))}catch(e){ulangi=dengan;layar('Belum tersambung. Periksa sinyal, lalu coba lagi.',{ulang:true});return}
   if(!j.ok){if(j.kode==='TIDAK_TERDAFTAR')keluar('Akun '+j.email+' belum terdaftar. Masuk dengan akun lain, atau minta kepala cabang mendaftarkan email ini.');else if(j.kode==='MASUK')keluar(dengan.token?'Google belum mengenali akun ini. Coba lagi.':'');else{ulangi=dengan;layar(j.pesan||'Belum bisa masuk.',{ulang:true})}return}
@@ -123,8 +124,11 @@ async function pasang(){layar('Membuka dashboard...',{putar:true});var bantu=Obj
   try{var x=await Promise.all([berkas('aplikasi'),berkas(bantu)]);A=JSON.parse(x[0]);B=JSON.parse(x[1])}catch(e){console.warn(e);layar('Dashboard belum termuat. Periksa sinyal, lalu coba lagi.',{ulang:true});return}
   Object.keys(B).forEach(function(k){window[k]=B[k]});var gaya=window.__buatJembatan({izin:izin,panggil:panggil,berkas:berkas});
   var s=document.createElement('style');s.textContent=A.css+'\n'+gaya;document.head.appendChild(s);var w=document.createElement('div');w.innerHTML=A.badan;while(w.firstChild)document.body.insertBefore(w.firstChild,$('msk'));
-  var f=document.createElement('footer');f.id='akn';f.appendChild(document.createTextNode(izin.nama+' · '+izin.peran+' '));var b=document.createElement('button');b.type='button';b.textContent='Keluar';b.onclick=function(){keluar('')};f.appendChild(b);document.body.insertBefore(f,$('msk'));terpasang=true;
-  [A.kv,A.app].forEach(function(t){var c=document.createElement('script');c.textContent=t;document.body.appendChild(c)});$('msk').hidden=true;catatBuka()}
+  var f=document.createElement('footer');f.id='akn';f.appendChild(document.createTextNode(izin.nama+' · '+izin.peran+' '));var b=document.createElement('button');b.type='button';b.textContent='Keluar';b.onclick=function(){LS.set('tahu',null);keluar('')};f.appendChild(b);document.body.insertBefore(f,$('msk'));terpasang=true;
+  [A.kv,A.app].forEach(function(t){var c=document.createElement('script');c.textContent=t;document.body.appendChild(c)});$('msk').hidden=true;catatBuka();beriTahu()}
+/* Pemberitahuan pencatatan, sekali per orang di aplikasi ini, juga untuk yang sudah login sebelum pencatatan ada. Baris biasa di atas isi halaman, jadi tidak menutup atau menahan apa pun.
+   Yang baru membacanya di halaman login (tampil 3 detik) tidak melihatnya lagi. HP yang tidak bisa menyimpan: baris ini muncul lagi di pembukaan berikutnya. */
+function beriTahu(){try{if(LS.get('tahu')||$('tahu'))return;var p=document.createElement('div');p.id='tahu';p.setAttribute('role','status');p.innerHTML='<span>Nama dan jam Anda membuka aplikasi ini dicatat.</span><button type="button">Mengerti</button>';p.lastChild.onclick=function(){LS.set('tahu',1);p.remove()};document.body.insertBefore(p,$('badan'))}catch(e){}}
 /* log siapa yang membuka aplikasi: dikirim sesudah dashboard tampil dan tidak ditunggu, jadi tidak memperlambat atau menggagalkan apa pun */
 var ditinggal=0;function catatBuka(){try{fetch(API_URL,{method:'POST',body:JSON.stringify({aksi:'buka',app:'dashboard',sesi:sesi})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.hidden)ditinggal=Date.now();else if(terpasang&&ditinggal&&Date.now()-ditinggal>18e5)catatBuka()});

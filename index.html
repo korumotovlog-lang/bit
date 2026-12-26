@@ -66,11 +66,14 @@ textarea{min-height:84px;resize:vertical}
   <div id="antre" class="warn hide"></div>
   <div id="sesiHabis" class="warn hide">Sesi Google habis. Masuk lagi supaya kunjungan bisa terkirim.<div id="tombolGoogle2" style="margin-top:8px"></div></div>
 
+  <!-- Pemberitahuan pencatatan, sekali per orang; baris biasa, tidak menahan pemakaian -->
+  <div id="tahu" class="info hide" style="margin-top:0"><p style="margin:0 0 8px">Nama dan jam Anda membuka aplikasi ini dicatat.</p><button id="tahuB" class="small" type="button">Mengerti</button></div>
+
   <!-- Login -->
   <section id="layarLogin">
     <h2>Masuk teknisi</h2>
     <p class="muted">Masuk dengan akun Google yang sudah didaftarkan kantor. HP ini akan mengingatnya.</p>
-    <p class="muted">Nama Anda dan jam membuka aplikasi ini dicatat.</p>
+    <p class="muted">Nama dan jam Anda membuka aplikasi ini dicatat.</p>
     <div id="tombolGoogle" style="margin-top:12px;min-height:44px"></div>
     <p id="dataStatus" class="muted"></p>
   </section>
@@ -215,6 +218,7 @@ function keluar(pesan) {
 // ---------- log siapa yang membuka aplikasi ----------
 // Dikirim terpisah dan tidak ditunggu, jadi tidak memperlambat atau menggagalkan apa pun. Kartu = tanda dari server yang hanya berlaku
 // untuk mencatat, dipakai saat tanda masuk Google (1 jam) sudah habis. Tanpa sinyal: dikirim saat sinyal kembali.
+let tahu = false;   // pemberitahuan sudah ditutup di pembukaan ini, juga bila HP tidak bisa menyimpan
 const catat = {sudah: false, tunda: false, ditinggal: 0};
 function catatBuka() {
   const kartu = bacaLokal('kv_buka', null), isi = tokenBerlaku() ? {token} : kartu && akun ? {kartu} : null;
@@ -261,6 +265,9 @@ function tampilLayar() {
   $('layarKunjungan').classList.toggle('hide', !ada);
   $('ganti').classList.toggle('hide', !ada);
   $('siapa').textContent = ada ? 'Teknisi: ' + akun.nama : 'Masuk dengan akun Google';
+  // yang baru membaca pemberitahuan di halaman login (3 detik) tidak melihatnya lagi
+  $('tahu').classList.toggle('hide', !ada || tahu || !!bacaLokal('kv_tahu', false));
+  if (!ada) setTimeout(() => { if (!akun) simpanLokal('kv_tahu', true); }, 3000);
   tampilRiwayat();
 }
 
@@ -610,10 +617,11 @@ function tampilRiwayat() {
 }
 
 // ---------- event ----------
+$('tahuB').addEventListener('click', () => { tahu = true; simpanLokal('kv_tahu', true); $('tahu').classList.add('hide'); });
 $('ganti').addEventListener('click', () => {
   const n = bacaLokal('kv_antre', []).length;
   if (n) { toast('Masih ada ' + n + ' kunjungan belum terkirim. Kirim dulu sebelum keluar.', true); return; }
-  keluar('');
+  tahu = false; simpanLokal('kv_tahu', null); keluar('');
 });
 $('btnAbsen').addEventListener('click', absen);
 $('cariToko').addEventListener('input', tampilToko);

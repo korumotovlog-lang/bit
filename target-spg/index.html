@@ -27,14 +27,16 @@ h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 6px}h3{font-size
 #gL{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;font-size:14px;color:var(--fg2);text-underline-offset:3px}#gL.utama{display:flex;min-height:50px;margin-top:0;border-radius:8px;background:#1a56c4;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
 #gC{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);text-align:center}#gC[hidden]{display:none}#gF{text-align:left}#gF[hidden]{display:none}#gS{background:none;border:0;padding:0 8px;min-height:44px;color:var(--fg2);text-decoration:underline;text-underline-offset:3px}
 #info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:12px;color:var(--fg2);margin:8px 0 0}#info>span:last-child{display:flex;gap:8px;margin-left:auto}#info button{font-size:13px;min-height:40px}#info button[disabled]{opacity:.6}
+#tahu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}#tahu[hidden]{display:none}#tahu button{min-height:44px}
 </style></head><body><div class="w">
 <header><h1 id="ttl">Target SPG/SPM</h1><p class="h" id="sub">Cabang Makassar, Januari sampai Desember 2026. Sumber: file Target_ACH_SPGM_2026. Omset termasuk PPN seperti di file.</p></header>
 <section class="c" id="gate"><h2 id="gT">Target SPG/SPM Makassar</h2><p class="h" id="gM" role="status">Membuka...</p>
 <div id="gA" hidden><div id="gK"></div><a id="gL" href="https://accounts.google.com/">Masuk dengan Google</a></div>
 <div id="gC" hidden><button type="button" id="gS" aria-expanded="false" aria-controls="gF">Masuk dengan email dan password</button>
-<form id="gF" hidden><div><label for="gE">Email terdaftar</label><input id="gE" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div><div><label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></div><button type="submit" id="gB">Masuk</button></form><p class="h" id="gN">Nama Anda dan jam membuka aplikasi ini dicatat.</p></div>
+<form id="gF" hidden><div><label for="gE">Email terdaftar</label><input id="gE" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div><div><label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></div><button type="submit" id="gB">Masuk</button></form><p class="h" id="gN">Nama dan jam Anda membuka aplikasi ini dicatat.</p></div>
 <button type="button" id="gU" hidden>Coba lagi</button></section>
 <div id="info" hidden><span id="iT" role="status"></span><span><button type="button" id="iS">Perbarui</button><button type="button" id="iK">Keluar</button></span></div>
+<div id="tahu" class="c" hidden><span>Nama dan jam Anda membuka aplikasi ini dicatat.</span><button type="button" id="tB">Mengerti</button></div>
 <nav class="qb" id="tabs" hidden aria-label="Tab"><button type="button" data-t="all" aria-pressed="true">Semua SPG/SPM</button><button type="button" data-t="me" aria-pressed="false">Tampilan SPG (Saya)</button></nav>
 <div id="app" hidden>
 
@@ -321,7 +323,7 @@ async function kirim(isi){for(var n=0;;n++){try{var r=await fetch(API+'?app=spg'
 var AWAL='Masuk dengan akun Google yang emailnya terdaftar di kantor.';
 /* iPhone, iPad, dan aplikasi yang dipasang di layar utama: jendela kecil Google tidak bisa diandalkan, jadi pindah ke halaman Google lalu kembali */
 var LEWAT=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||/Android/.test(navigator.userAgent)&&!!window.matchMedia&&matchMedia('(display-mode:standalone)').matches;
-function layar(t,o){o=o||{};$('gate').hidden=false;$('info').hidden=true;$('gM').textContent=t;$('gA').hidden=$('gC').hidden=!o.masuk;$('gU').hidden=!o.ulang;$('gB').disabled=false;if(o.masuk&&!LEWAT)tombolGoogle()}
+function layar(t,o){o=o||{};$('gate').hidden=false;$('info').hidden=true;$('gM').textContent=t;$('gA').hidden=$('gC').hidden=!o.masuk;$('gU').hidden=!o.ulang;$('gB').disabled=false;if(o.masuk&&!LEWAT)tombolGoogle();if(o.masuk)setTimeout(function(){if(!$('gate').hidden&&!$('gC').hidden)LS.set('tahu',1)},3000)}
 function minta(t){layar(t||AWAL,{masuk:true})}
 function formulir(b){$('gF').hidden=!b;$('gS').hidden=b;$('gS').setAttribute('aria-expanded',String(b))}
 $('gS').onclick=function(){formulir(true);$('gE').focus()};
@@ -362,7 +364,9 @@ function status(t){$('info').hidden=false;$('iT').textContent=t}
 function keterangan(j,baru){var t=j.terbaca?'Data dibaca '+waktu(j.pada)+'.':'Pencapaian terbaru belum terbaca. Yang tampil data per '+j.per+'.';
   if(j.lewat&&j.lewat.length)t+=' Tidak dikenal di sheet: '+j.lewat.slice(0,5).join(', ')+(j.lewat.length>5?' dan '+(j.lewat.length-5)+' lainnya':'')+'.';
   if(j.lain)t+=' '+j.lain+' baris tahun lain tidak ditampilkan.';if(!baru)t+=' Belum tersambung untuk memperbarui.';return t}
-function terima(j){terakhir=Date.now();LS.set('sesi',j.sesi);LS.set('data',{mode:j.mode,D:j.D,terbaca:j.terbaca,pada:j.pada,per:j.per});if(JSON.stringify(j.D)!==kini)gambar(j.D,j.mode);status(keterangan(j,true));if(!dicatat)catatBuka()}
+function terima(j){terakhir=Date.now();LS.set('sesi',j.sesi);LS.set('data',{mode:j.mode,D:j.D,terbaca:j.terbaca,pada:j.pada,per:j.per});if(JSON.stringify(j.D)!==kini)gambar(j.D,j.mode);status(keterangan(j,true));if(!dicatat)catatBuka();$('tahu').hidden=!!LS.get('tahu')||tahu}
+/* pemberitahuan pencatatan, sekali per orang di aplikasi ini; yang baru membacanya di halaman masuk (3 detik) tidak melihatnya lagi. Baris biasa, tidak menutup atau menahan apa pun */
+var tahu=false;$('tB').onclick=function(){tahu=true;LS.set('tahu',1);$('tahu').hidden=true};
 /* log siapa yang membuka aplikasi (server/log.gs di kit aplikasi-dashboard): dikirim sesudah data tampil dan tidak ditunggu */
 var dicatat=false,ditinggal=0;function catatBuka(){dicatat=true;try{fetch(API,{method:'POST',body:JSON.stringify({aksi:'buka',app:'spg',sesi:LS.get('sesi')})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.hidden)ditinggal=Date.now();else if(dicatat&&ditinggal&&Date.now()-ditinggal>18e5)catatBuka()});
@@ -371,7 +375,7 @@ async function segarkan(segar){var s=LS.get('sesi');if(!s||sibuk)return;sibuk=tr
   try{var j=await kirim({aksi:'data',sesi:s,segar:!!segar});if(j.ok)terima(j);else if(j.kode==='MASUK')keluar(j.pesan);else throw 0}
   catch(e){var d=LS.get('data');if(kini&&d)status(keterangan(d,false));else layar('Belum tersambung. Periksa sinyal, lalu coba lagi.',{ulang:true})}
   sibuk=false;$('iS').disabled=false}
-$('iS').onclick=function(){segarkan(true)};$('iK').onclick=function(){keluar('')};$('gU').onclick=function(){layar('Membuka...');segarkan()};
+$('iS').onclick=function(){segarkan(true)};$('iK').onclick=function(){LS.set('tahu',null);keluar('')};$('gU').onclick=function(){layar('Membuka...');segarkan()};
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&kini&&Date.now()-terakhir>3e5)segarkan()});
 
 if(!window.crypto||!crypto.subtle){layar('Browser ini belum didukung. Gunakan Chrome, Edge, Firefox atau Safari versi terbaru.');return}
