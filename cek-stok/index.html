@@ -159,6 +159,9 @@ $('muat').addEventListener('click',perbarui);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-terakhir>10*6e4)perbarui()});
 try{var x=JSON.parse(localStorage.getItem(LS));if(sah(x))HIDUP=x}catch(e){}
 tombol();perbarui();
+/* jumlah buka, tanpa nama dan tanpa tanda pengenal apa pun (server/log.gs di kit aplikasi-dashboard); buka lagi dalam 30 menit di HP yang sama dihitung satu */
+var ditinggal=0;function catatBuka(){try{var t=+localStorage.getItem('cekstok.buka')||0;if(Date.now()-t<18e5&&t<=Date.now())return;localStorage.setItem('cekstok.buka',String(Date.now()))}catch(e){}try{fetch(API_URL,{method:'POST',credentials:'omit',body:JSON.stringify({aksi:'buka',app:'stok'})}).catch(function(){})}catch(e){}}
+setTimeout(catatBuka,1500);document.addEventListener('visibilitychange',function(){if(document.hidden)ditinggal=Date.now();else if(ditinggal&&Date.now()-ditinggal>18e5)catatBuka()});
 })();
 </script>
 </body>

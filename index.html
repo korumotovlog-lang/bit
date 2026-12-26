@@ -70,6 +70,7 @@ textarea{min-height:84px;resize:vertical}
   <section id="layarLogin">
     <h2>Masuk teknisi</h2>
     <p class="muted">Masuk dengan akun Google yang sudah didaftarkan kantor. HP ini akan mengingatnya.</p>
+    <p class="muted">Nama Anda dan jam membuka aplikasi ini dicatat.</p>
     <div id="tombolGoogle" style="margin-top:12px;min-height:44px"></div>
     <p id="dataStatus" class="muted"></p>
   </section>
@@ -141,6 +142,7 @@ textarea{min-height:84px;resize:vertical}
 const API_URL = 'https://script.google.com/macros/s/AKfycbzpYRGvM47H111ZYg8YLXtBaC6hsUGjQEvSEaX6kVClX-cpqKcyhb88iyoTSY6fgqFC/exec';            // URL web app Apps Script (berakhiran /exec)
 const GOOGLE_CLIENT_ID = '873558053713-ub40dnks38ihltghvfuqndr8imqnat5p.apps.googleusercontent.com';     // Client ID OAuth, sama dengan di Kode.gs
 // ===============================
+const API_LOG = 'https://script.google.com/macros/s/AKfycbyBaB7lszxppRMwwF3z6DZCukCCZvM0KYpiyfehtKvgLI5rapYHnajtHEFnWBGJl34D8g/exec';   // log siapa yang membuka aplikasi (web app Dashboard Makassar)
 
 const JARAK_OTOMATIS_M = 300;   // toko dipilih otomatis bila sejauh ini atau kurang
 const LIB_JSQR = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
@@ -204,11 +206,27 @@ async function terimaToken(resp) {
 }
 function keluar(pesan) {
   akun = null; teknisi = ''; token = '';
-  simpanLokal('kv_akun', null); simpanLokal('kv_token', '');
+  simpanLokal('kv_akun', null); simpanLokal('kv_token', ''); simpanLokal('kv_buka', null); catat.sudah = false;
   if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
   tampilLayar(); gambarTombol();
   $('dataStatus').textContent = pesan || '';
 }
+
+// ---------- log siapa yang membuka aplikasi ----------
+// Dikirim terpisah dan tidak ditunggu, jadi tidak memperlambat atau menggagalkan apa pun. Kartu = tanda dari server yang hanya berlaku
+// untuk mencatat, dipakai saat tanda masuk Google (1 jam) sudah habis. Tanpa sinyal: dikirim saat sinyal kembali.
+const catat = {sudah: false, tunda: false, ditinggal: 0};
+function catatBuka() {
+  const kartu = bacaLokal('kv_buka', null), isi = tokenBerlaku() ? {token} : kartu && akun ? {kartu} : null;
+  if (!isi) return;
+  catat.sudah = true;
+  fetch(API_LOG, {method: 'POST', body: JSON.stringify({aksi: 'buka', app: 'service', ...isi})}).then(r => r.json())
+    .then(j => { catat.tunda = false; if (j.kartu && akun) simpanLokal('kv_buka', j.kartu); }).catch(() => { catat.tunda = true; });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) catat.ditinggal = Date.now(); else if (akun && catat.ditinggal && Date.now() - catat.ditinggal > 18e5) catatBuka();
+});
+addEventListener('online', () => { if (catat.tunda) catatBuka(); });
 
 // ---------- data dari Sheet ----------
 async function panggil(isi) {
@@ -234,7 +252,7 @@ async function muatData() {
   akun = {nama: j.teknisi, email: j.email}; teknisi = akun.nama; simpanLokal('kv_akun', akun);
   data = {toko: j.toko || []}; simpanLokal('kv_data', data);
   $('dataStatus').textContent = '';
-  tampilLayar(); tampilToko();
+  tampilLayar(); tampilToko(); if (!catat.sudah) catatBuka();
 }
 
 function tampilLayar() {
@@ -622,6 +640,7 @@ setInterval(kirimAntrean, 60000);
 
 tampilLayar(); tampilToko(); pulihkanDraf(); tampilAntre();
 muatLibGoogle();
+if (akun) catatBuka();
 muatData().then(kirimAntrean);
 }
 </script>
