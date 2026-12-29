@@ -9,25 +9,56 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1d3a66">
 <style>
-:root{--bg:#f6f6f4;--sf:#fff;--fg:#161614;--fg2:#55544f;--line:#e3e2dd;--hi:#2a78d6;--mid:#b7791f;--lo:#d95926;--chip:#eceae5;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101316;--sf:#181c20;--fg:#eceff2;--fg2:#b3bcc5;--line:#2a3036;--hi:#5aa0f0;--mid:#e0a84a;--lo:#f07a4c;--chip:#22282e;color-scheme:dark}}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+/* warna dan huruf BIT Makassar (kit-master/versi-baru/src/gaya.css), dipakai kedua halaman di dalam bingkai supaya sama dengan aplikasinya */
+:root{color-scheme:light;--bg:#f3f5f9;--pn:#fff;--pn2:#f7f9fc;--tx:#14213d;--t2:#56637b;--ln:#dde4ee;--ln2:#c3cede;--bar:#0b1f4b;--ak:#1a4fd0;--akl:#e6edfd;--neg:#c22f2a;--negl:#fdeceb;--pos:#137a43;--posl:#e5f5ec;--wr:#96590a;--wrl:#fcf2df;--bt:#2f62d9;--btl:#e3e9f4;--by:0 1px 2px rgba(11,31,75,.06);--tk:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#070f26;--pn:#0f1a38;--pn2:#132045;--tx:#e9eefa;--t2:#a3b1cd;--ln:#22315a;--ln2:#36487a;--bar:#8db2ff;--ak:#8db2ff;--akl:#1a2b5a;--neg:#ff8f86;--negl:#3a1a24;--pos:#62d59b;--posl:#11352f;--wr:#f3bb6a;--wrl:#362a17;--bt:#6f9bff;--btl:#22315a;--by:none;--tk:#0a1532}}
+*{box-sizing:border-box}html,body{margin:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ak);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:3s!important;transition:none!important}}
+/* Target SPG dengan tampilan BIT Makassar. Dipakai akun SPG, dan admin yang masuk dengan password; akun dashboard memakai halaman Target SPG di aplikasinya sendiri */
+:root{--sf:var(--pn);--fg:var(--tx);--fg2:var(--t2);--line:var(--ln);--hi:var(--pos);--mid:var(--wr);--lo:var(--neg);--chip:var(--pn)}
+body{padding:12px max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .w{max-width:980px;margin:0 auto}
-h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 6px}h3{font-size:14px;margin:0 0 6px}
-.h{color:var(--fg2);font-size:12px;margin:0 0 8px}
-.c{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-#gate{max-width:420px;margin-left:auto;margin-right:auto}#gF{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-#gF input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px}
-#gB{min-height:46px;font-size:16px;font-weight:600;background:var(--fg);color:var(--bg);border-color:var(--fg)}#gB[disabled]{opacity:.6}#gU{margin-top:10px;min-height:44px}
-#gA{margin-top:16px;text-align:center}#gK{display:flex;justify-content:center;min-height:44px}#gK[hidden],#gA[hidden]{display:none}
-#gL{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;font-size:14px;color:var(--fg2);text-underline-offset:3px}#gL.utama{display:flex;min-height:50px;margin-top:0;border-radius:8px;background:#1a56c4;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
-#gC{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);text-align:center}#gC[hidden]{display:none}#gF{text-align:left}#gF[hidden]{display:none}#gS{background:none;border:0;padding:0 8px;min-height:44px;color:var(--fg2);text-decoration:underline;text-underline-offset:3px}
-#info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:12px;color:var(--fg2);margin:8px 0 0}#info>span:last-child{display:flex;gap:8px;margin-left:auto}#info button{font-size:13px;min-height:40px}#info button[disabled]{opacity:.6}
-#tahu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}#tahu[hidden]{display:none}#tahu button{min-height:44px}
-#iK{display:none}</style></head><body><div class="w">
+h1{font-size:20px;line-height:1.25;margin:0 0 2px}h2{font-size:16px;line-height:1.3;margin:0 0 4px}h3{font-size:15px;margin:0 0 6px}
+.h{color:var(--t2);font-size:13px;margin:0 0 8px}header .h{font-size:14px;margin-bottom:12px}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:0 0 14px;box-shadow:var(--by)}
+ul,ol{padding-left:20px}
+#gate{max-width:420px;margin-left:auto;margin-right:auto}#gA,#gC,#gF{display:none!important}
+#info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--t2);margin:0 0 12px}#info>span:last-child{display:flex;gap:8px;margin-left:auto}#info button[disabled]{opacity:.6}#iK{display:none}
+#tahu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--akl);border:0;box-shadow:none}#tahu button{background:var(--ak);border-color:var(--ak);color:var(--tk);font-weight:600;min-height:44px}
+/* saringan */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}.fg .f{min-width:0}.fg .w2{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--t2);margin-bottom:3px}
+select,input[type=search]{width:100%;font-size:16px;color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:8px;padding:6px 10px;min-height:40px}
+.qb,.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ctl{margin:0 0 8px}
+button{color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:8px;padding:6px 14px;min-height:40px}button:hover{background:var(--akl)}
+.qb button,.ctl button{border-radius:999px;white-space:nowrap}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--bar);border-color:var(--bar);color:var(--tk)}
+#tabs{margin:0 0 14px}
+#flt{background:none;border:0;box-shadow:none;padding:0}
+/* angka */
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}.c .tl{margin:0 0 4px}
+.tile{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-width:0}
+.tile .l,.tile .n{font-size:13px;color:var(--t2)}.tile .v{font-size:19px;font-weight:700;line-height:1.25}
+.ev ul{margin:6px 0 0;padding-left:20px}.ev li{margin:4px 0}
+.tr svg{width:100%;height:auto;display:block}.tr text{fill:var(--t2);font-size:11px}
+/* tabel */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap;vertical-align:top;overflow-wrap:normal}th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:4px}th{color:var(--t2);font-weight:600;font-size:13px;border-bottom-color:var(--ln2);vertical-align:bottom}tbody tr:last-child td{border-bottom:0}
+.bar{display:block;height:6px;border-radius:3px;background:var(--btl);margin-top:4px;min-width:60px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}
+.rk{list-style:none;margin:0;padding:0}.rk li{border-bottom:1px solid var(--ln)}
+.rk button{width:100%;text-align:left;background:none;border:0;border-radius:0;padding:10px 2px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.rk .nm{font-weight:600}.rk .tk{color:var(--t2);font-size:13px}.rk .pv{font-weight:700;text-align:right}
+.rk .bar{grid-column:1/-1;margin:2px 0 0}.st{font-size:13px;border-radius:999px;padding:1px 9px;white-space:nowrap;background:var(--pn2)}
+.hm th,.hm td{text-align:center;padding:6px;font-size:13px}.hm th:first-child,.hm td:first-child{text-align:left;position:sticky;left:-4px;background:var(--pn);min-width:140px;max-width:190px;white-space:normal;z-index:1}
+.hm td.cell{min-width:44px}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--t2);margin:0 0 8px}.lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+.hm button.lk{background:none;border:0;padding:0;min-height:0;text-align:left;color:var(--ak)}
+.dt{border-color:var(--ak)}.dt .x{float:right}
+.unggah{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:8px;background:var(--ak);color:var(--tk);font-weight:600;text-decoration:none}
+@media (max-width:899px){.c{padding:12px;margin-bottom:12px}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+</head><body><div class="w">
 <header><h1 id="ttl">Target SPG/SPM</h1><p class="h" id="sub">Cabang Makassar, Januari sampai Desember 2026. Sumber: file Target_ACH_SPGM_2026. Omset termasuk PPN seperti di file.</p></header>
 <section class="c" id="gate"><h2 id="gT">Target SPG/SPM Makassar</h2><p class="h" id="gM" role="status">Membuka...</p>
 <div id="gA" hidden><div id="gK"></div><a id="gL" href="https://accounts.google.com/">Masuk dengan Google</a></div>
@@ -39,63 +70,32 @@ h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 6px}h3{font-size
 <nav class="qb" id="tabs" hidden aria-label="Tab"><button type="button" data-t="all" aria-pressed="true">Semua SPG/SPM</button><button type="button" data-t="me" aria-pressed="false">Tampilan SPG (Saya)</button></nav>
 <div id="app" hidden>
 
-<style>
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.fg .f{min-width:0}.fg .w2{grid-column:1/-1}
-label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--fg2);margin-bottom:4px;font-weight:600}
-select,input[type=search]{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
-.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button{font:inherit;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
-button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-</style>
 <section class="c" id="flt"><div class="fg">
 <div class="f"><label for="fLo">Dari</label><select id="fLo"></select></div>
 <div class="f"><label for="fHi">Sampai</label><select id="fHi"></select></div>
-<div class="f w2"><label for="fSl">Supervisor / sales</label><select id="fSl"></select></div>
-<div class="f"><label for="fBr">Brand</label><select id="fBr"></select></div>
+<div class="f w2"><label for="fSl">Supervisor</label><select id="fSl"></select></div>
+<div class="f"><label for="fBr">Merek</label><select id="fBr"></select></div>
 <div class="f"><label for="fQ">Cari SPG/SPM atau toko</label><input id="fQ" type="search" placeholder="Nama atau toko"></div>
 </div>
 <div class="qb"><button type="button" id="qLast">Bulan terbaru</button><button type="button" id="q3">3 bulan terakhir</button><button type="button" id="qAll">Tahun berjalan</button><button type="button" id="qReset">Reset</button></div></section>
 
-<style>
-.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.tile{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px}
-.tile .l{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--fg2);font-weight:600}
-.tile .v{font-size:22px;font-weight:700;margin:2px 0;overflow-wrap:anywhere}.tile .n{font-size:12px;color:var(--fg2)}
-</style>
 <section id="tiles" class="tl adm" aria-label="Ringkasan"></section>
 
-<style>.ev ul{margin:6px 0 0;padding-left:20px}.ev li{margin:4px 0}</style>
 <section class="c ev adm" id="evSec"><h2>Evaluasi ringkas</h2><p class="h" id="evH"></p><ul id="ev"></ul></section>
 
-<style>.tr svg{width:100%;height:auto;display:block}.tr text{fill:var(--fg2);font-size:11px}</style>
-<section class="c tr adm"><h2>Pencapaian per bulan</h2><p class="h">Mengikuti pilihan supervisor, brand dan pencarian. Bulan di luar periode dipucatkan. Garis putus-putus = 100%.</p><div id="trend"></div></section>
+<section class="c tr adm"><h2>Pencapaian per bulan</h2><p class="h">Mengikuti pilihan supervisor, merek dan pencarian. Bulan di luar periode dipucatkan. Garis putus-putus = 100%.</p><div id="trend"></div></section>
 
-<style>.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--fg2);font-weight:600;font-size:12px}
-.bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:3px;min-width:60px}.bar i{display:block;height:100%;border-radius:3px}</style>
-<section class="c adm"><h2>Per brand</h2><p class="h" id="brH"></p><div class="tw"><table id="brT"></table></div></section>
+<section class="c adm"><h2>Per merek</h2><p class="h" id="brH"></p><div class="tw"><table id="brT"></table></div></section>
 
-<style>
-.rk{list-style:none;margin:0;padding:0}.rk li{border-bottom:1px solid var(--line)}
-.rk button{width:100%;text-align:left;background:none;border:0;border-radius:0;padding:10px 2px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
-.rk .nm{font-weight:600;overflow-wrap:anywhere}.rk .tk{color:var(--fg2);font-size:12px}.rk .pv{font-weight:700;text-align:right}
-.rk .bar{grid-column:1/-1;margin:2px 0 0}.st{font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-</style>
 <section class="c adm"><h2>Ranking SPG/SPM</h2><p class="h" id="rkH"></p><div class="ctl"><button type="button" id="rkDesc" aria-pressed="true">Tertinggi dulu</button><button type="button" id="rkAsc" aria-pressed="false">Terendah dulu</button></div><ul class="rk" id="rk"></ul><button type="button" id="rkMore" hidden></button></section>
 
-<style>
-.hm th,.hm td{text-align:center;padding:6px 6px;font-size:12px}.hm th:first-child,.hm td:first-child{text-align:left;position:sticky;left:0;background:var(--sf);min-width:150px;max-width:190px;white-space:normal;z-index:1}
-.hm td.cell{min-width:44px;font-variant-numeric:tabular-nums}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fg2);margin:0 0 8px}.lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
-.hm button.lk{background:none;border:0;padding:0;min-height:0;text-align:left;font:inherit;font-weight:600;color:inherit;cursor:pointer}
-</style>
 <section class="c adm"><h2>Peta panas SPG/SPM per bulan</h2><p class="h" id="hmH"></p><div class="lg"><span style="--c:var(--lo)">di bawah 100%</span><span style="--c:var(--fg2)">sekitar 100%</span><span style="--c:var(--hi)">di atas 100%</span></div><div class="tw" style="max-height:560px;overflow:auto"><table class="hm" id="hm"></table></div></section>
 
-<style>[hidden]{display:none!important}#tabs button{flex:1}.dt{border-color:var(--hi)}.dt .x{float:right}</style>
 <section class="c dt adm" id="dt" hidden></section>
 <div id="me" hidden><section class="c" id="meSelC" hidden><label for="meSel">Pratinjau SPG/SPM</label><select id="meSel"></select></section><div id="meBox"></div></div>
 
 </div>
-<p class="h" style="margin-top:16px">Total dihitung dari baris per brand, bukan dari baris Grand Total di file. SPG/SPM di toko yang sama digabung jika target dan pencapaiannya identik. Sumber: Target_ACH_SPGM_2026.xlsx, sheet Januari sampai Oktober, sudah dicek ulang dan dikoreksi. Target November dan Desember dari file TARGET_NOVEMBER_2026 dan TEMPLATE_TARGET_SPGM_DESEMBER_2026; pencapaiannya dari rekap SPG cabang, belum laporan resmi.</p>
+<p class="h" style="margin-top:16px">Total dihitung dari baris per merek, bukan dari baris Grand Total di file. SPG/SPM di toko yang sama digabung jika target dan pencapaiannya identik. Sumber: Target_ACH_SPGM_2026.xlsx, sheet Januari sampai Oktober, sudah dicek ulang dan dikoreksi. Target November dan Desember dari file TARGET_NOVEMBER_2026 dan TEMPLATE_TARGET_SPGM_DESEMBER_2026; pencapaiannya dari rekap SPG cabang, belum laporan resmi.</p>
 </div>
 <script>
 function boot(D,MODE){
@@ -107,7 +107,7 @@ function f(n){return Math.round(n).toLocaleString('id-ID')}
 function rp(n){var a=Math.abs(n);return a>=1e9?'Rp '+(n/1e9).toFixed(2).replace('.',',')+' M':a>=1e6?'Rp '+Math.round(n/1e6).toLocaleString('id-ID')+' jt':'Rp '+f(n)}
 function pc(a,t){return t>0?(a/t*100).toFixed(1).replace('.',',')+'%':'–'}
 function p0(a,t){return t>0?Math.round(a/t*100)+'%':'–'}
-function BL(b){return b==='COSAN'?'3H / Cosan':b[0]+b.slice(1).toLowerCase()}
+function BL(b){return b==='COSAN'?'Cosan (3H)':b[0]+b.slice(1).toLowerCase()}
 function stc(p){return p>=1?'var(--hi)':p>=.8?'var(--mid)':'var(--lo)'}
 function stt(p){return p>=1?'Tercapai':p>=.8?'Hampir':'Di bawah 80%'}
 var sales=[];Object.keys(MAPS).forEach(function(k){[].concat(MAPS[k]).forEach(function(s){if(sales.indexOf(s)<0)sales.push(s)})});sales.sort();
@@ -116,7 +116,7 @@ var LM=N-1;while(LM>0&&!R.some(function(r){return r[0]===LM&&r[4]>0&&!r[5]}))LM-
 function opt(sel,arr,val){sel.innerHTML=arr.map(function(a,i){return '<option value="'+esc(a[0])+'">'+esc(a[1])+'</option>'}).join('');sel.value=val}
 opt($('fLo'),MN.map(function(m,i){return [i,MF[i]+' 2026']}),st.lo);opt($('fHi'),MN.map(function(m,i){return [i,MF[i]+' 2026']}),st.hi);
 opt($('fSl'),[['','Semua supervisor']].concat(sales.map(function(s){return [s,s]})),'');
-opt($('fBr'),[['-1','Semua brand']].concat(BR.map(function(b,i){return [i,BL(b)]})),'-1');
+opt($('fBr'),[['-1','Semua merek']].concat(BR.map(function(b,i){return [i,BL(b)]})),'-1');
 function rows(){var q=st.q.toLowerCase();return R.filter(function(r){return (st.br<0||r[2]===st.br)&&okS(r[1],st.sl)&&(!q||(S[r[1]][0]+' '+S[r[1]][1]).toLowerCase().indexOf(q)>=0)})}
 function sum(a){var t=0,x=0;a.forEach(function(r){t+=r[3];x+=r[4]});return [t,x]}
 function perSpg(a){var g={};a.forEach(function(r){var o=g[r[1]]||(g[r[1]]={t:0,a:0,m:Array.from({length:N},function(){return [0,0]})});o.t+=r[3];o.a+=r[4];o.m[r[0]][0]+=r[3];o.m[r[0]][1]+=r[4]});return g}
@@ -162,7 +162,7 @@ function trend(all){
 function brand(cur){
   $('brH').textContent='Periode '+lab()+'.';
   var rs=BR.map(function(b,i){var x=sum(cur.filter(function(r){return r[2]===i}));return {b:b,t:x[0],a:x[1]}}).filter(function(x){return x.t>0||x.a>0});
-  $('brT').innerHTML='<thead><tr><th>Brand</th><th>Target</th><th>Capai</th><th>%</th></tr></thead><tbody>'+rs.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'<span class="bar"><i style="width:'+Math.min(100,p*100)+'%;background:'+stc(p)+'"></i></span></td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')+'</tbody>';
+  $('brT').innerHTML='<thead><tr><th>Merek</th><th>Target</th><th>Capai</th><th>%</th></tr></thead><tbody>'+rs.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'<span class="bar"><i style="width:'+Math.min(100,p*100)+'%;background:'+stc(p)+'"></i></span></td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')+'</tbody>';
 }
 function rank(list){
   list=list.slice().sort(function(a,b){return st.desc?b.p-a.p:a.p-b.p});
@@ -193,7 +193,7 @@ function detail(k,scroll){
   h+='<ul style="margin:8px 0">'+ev.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>';
   h+='<h3>Per bulan</h3><div class="tw"><table><thead><tr><th>Bulan</th><th>Target</th><th>Capai</th><th>%</th></tr></thead><tbody>'+m.m.map(function(x,i){if(!x[0])return '';var p=x[1]/x[0];return '<tr><td>'+MF[i]+(all.some(function(r){return r[0]===i&&r[5]})?' *':'')+'<span class="bar"><i style="width:'+Math.min(100,p*100)+'%;background:'+stc(p)+'"></i></span></td><td>'+rp(x[0])+'</td><td>'+rp(x[1])+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x[1],x[0])+'</td></tr>'}).join('')+'</tbody></table></div>'+(all.some(function(r){return r[5]})?'<p class="h">* Capai bulan ini dari penjualan terunggah SPG (qty x harga netto pricelist), belum laporan resmi.</p>':'');
   var br=BR.map(function(b,i){var x=sum(cur.filter(function(r){return r[2]===i}));return {b:b,t:x[0],a:x[1]}}).filter(function(x){return x.t>0||x.a>0});
-  h+='<h3 style="margin-top:12px">Per brand, '+esc(lab())+'</h3><div class="tw"><table><thead><tr><th>Brand</th><th>Target</th><th>Capai</th><th>%</th></tr></thead><tbody>'+(br.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'</td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="h">Tidak ada data di periode ini.</td></tr>')+'</tbody></table></div>';
+  h+='<h3 style="margin-top:12px">Per merek, '+esc(lab())+'</h3><div class="tw"><table><thead><tr><th>Merek</th><th>Target</th><th>Capai</th><th>%</th></tr></thead><tbody>'+(br.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'</td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="h">Tidak ada data di periode ini.</td></tr>')+'</tbody></table></div>';
   var d=$('dt');d.innerHTML=h;d.hidden=false;$('dx').onclick=function(){st.sel=-1;d.hidden=true};
   if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -225,7 +225,7 @@ function detailHTML(k){
   h+='<ul style="margin:8px 0">'+ev.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>';
   h+='<h3>Per bulan</h3><div class="tw"><table><thead><tr><th>Bulan</th><th>Target</th><th>Capai</th><th>Unit</th><th>%</th></tr></thead><tbody>'+m.m.map(function(x,i){if(!x[0])return '';var p=x[1]/x[0];return '<tr><td>'+MF[i]+(all.some(function(r){return r[0]===i&&r[5]})?' *':'')+'<span class="bar"><i style="width:'+Math.min(100,p*100)+'%;background:'+stc(p)+'"></i></span></td><td>'+rp(x[0])+'</td><td>'+rp(x[1])+'</td><td>'+(un(i)!=null?f(un(i)):'–')+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x[1],x[0])+'</td></tr>'}).join('')+'</tbody></table></div>'+(all.some(function(r){return r[5]})?'<p class="h">* Capai bulan ini dari penjualan yang Anda unggah (qty x harga netto pricelist), belum laporan resmi. Unit = jumlah unit terjual dari berkas penjualan.</p>':'');
   var br=BR.map(function(b,i){var x=sum(cur.filter(function(r){return r[2]===i})),u=null;for(var mi=st.lo;mi<=st.hi;mi++){var v=un(mi,i);if(v!=null)u=(u||0)+v}return {b:b,t:x[0],a:x[1],u:u}}).filter(function(x){return x.t>0||x.a>0});
-  h+='<h3 style="margin-top:12px">Per brand, '+esc(lab())+'</h3><div class="tw"><table><thead><tr><th>Brand</th><th>Target</th><th>Capai</th><th>Unit</th><th>%</th></tr></thead><tbody>'+(br.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'</td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td>'+(x.u!=null?f(x.u):'–')+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')||'<tr><td colspan="5" class="h">Tidak ada data di periode ini.</td></tr>')+'</tbody></table></div>';
+  h+='<h3 style="margin-top:12px">Per merek, '+esc(lab())+'</h3><div class="tw"><table><thead><tr><th>Merek</th><th>Target</th><th>Capai</th><th>Unit</th><th>%</th></tr></thead><tbody>'+(br.map(function(x){var p=x.t?x.a/x.t:0;return '<tr><td>'+esc(BL(x.b))+'</td><td>'+rp(x.t)+'</td><td>'+rp(x.a)+'</td><td>'+(x.u!=null?f(x.u):'–')+'</td><td style="color:'+stc(p)+';font-weight:700">'+pc(x.a,x.t)+'</td></tr>'}).join('')||'<tr><td colspan="5" class="h">Tidak ada data di periode ini.</td></tr>')+'</tbody></table></div>';
   var kd=K[String(k)]||{},km=st.hi;
   h+='<h3 style="margin-top:12px">KPI '+esc(MF[km])+' 2026'+(st.lo!==st.hi?' (bulan terakhir di filter)':'')+'</h3>';
   var kr=kd[String(km)];
@@ -264,7 +264,7 @@ function detailHTML(k){
       else{kn='Omset '+x[1];tg=rp(x[2]);ca=om?rp(om):'–'}
       if(blm)ca='belum bisa dihitung';
       return '<tr><td style="white-space:normal;min-width:130px">'+esc(kn)+'</td><td>'+esc(tg)+'</td><td'+(blm?' style="white-space:normal;color:var(--fg2)"':'')+'>'+esc(ca)+'</td><td style="color:'+(blm?'var(--fg2)':stc(sc))+';font-weight:700">'+(blm?'–':items.length||x[3]?pt(sc):'–')+'</td><td>'+(x[7]?pt(x[7]):'–')+'</td></tr>'}).join('');
-    h+='<p class="h">KPI dan bobot dari file target. '+(items.length?'Capai dihitung dari penjualan yang Anda unggah. % dibatasi 100%; brand tanpa KPI khusus dinilai dari omset brand.':ada?'Data '+esc(MF[km])+' untuk SPG ini hanya berisi total omset per brand, tanpa rincian barang. Jadi KPI per barang belum bisa dihitung.':'Capai KPI muncul setelah penjualan bulan ini diunggah.')+(items.length&&kosong?' Baris yang belum bisa dihitung tidak masuk ke skor, karena rincian barangnya belum ada.':'')+'</p><div class="tw"><table><thead><tr><th>KPI</th><th>Target</th><th>Capai</th><th>%</th><th>Bobot</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    h+='<p class="h">KPI dan bobot dari file target. '+(items.length?'Capai dihitung dari penjualan yang Anda unggah. % dibatasi 100%; merek tanpa KPI khusus dinilai dari omset merek.':ada?'Data '+esc(MF[km])+' untuk SPG ini hanya berisi total omset per merek, tanpa rincian barang. Jadi KPI per barang belum bisa dihitung.':'Capai KPI muncul setelah penjualan bulan ini diunggah.')+(items.length&&kosong?' Baris yang belum bisa dihitung tidak masuk ke skor, karena rincian barangnya belum ada.':'')+'</p><div class="tw"><table><thead><tr><th>KPI</th><th>Target</th><th>Capai</th><th>%</th><th>Bobot</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
     if(items.length)h+='<p class="h" style="margin-top:8px">Skor KPI '+esc(MF[km])+': <b style="color:'+stc(bs?sk/bs:0)+'">'+(bs?(sk/bs*100).toFixed(1).replace('.',','):'–')+'%</b> (bobot x %, bobot terhitung '+Math.round(bs*100)+'%). Perkiraan, belum laporan resmi.</p>';
   }else{
     h+='<p class="h">KPI belum ada untuk bulan ini. KPI tersedia untuk Juli sampai Desember 2026.</p>';
@@ -276,7 +276,7 @@ function meRender(){
   var ks=S.map(function(_,i){return i});
   if(MODE==='admin'){$('meSelC').hidden=false;ks=[pv]}
   var UP='https://forms.gle/LfYyn2DjTNtzy2cj6';
-  var upc='<section class="c"><h2>Kirim data penjualan</h2><p class="h">Unggah foto atau file penjualan terbaru Anda (foto laporan, Excel, atau PDF).</p><ol style="margin:6px 0 10px;padding-left:20px"><li>Ketuk tombol di bawah, formulir akan terbuka.</li><li>Masuk dengan akun Google bila diminta.</li><li>Isi nama, toko dan bulan, lalu pilih foto atau file Anda dan kirim.</li></ol><a href="'+UP+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:11px 16px;min-height:44px">Unggah penjualan</a><p class="h" style="margin:10px 0 0">Pencapaian di halaman ini berubah setelah rekap SPG cabang diperbarui. Mohon unggah hanya file penjualan Anda sendiri.</p></section>';
+  var upc='<section class="c"><h2>Kirim data penjualan</h2><p class="h">Unggah foto atau file penjualan terbaru Anda (foto laporan, Excel, atau PDF).</p><ol style="margin:6px 0 10px;padding-left:20px"><li>Ketuk tombol di bawah, formulir akan terbuka.</li><li>Masuk dengan akun Google bila diminta.</li><li>Isi nama, toko dan bulan, lalu pilih foto atau file Anda dan kirim.</li></ol><a href="'+UP+'" target="_blank" rel="noopener noreferrer" class="unggah">Unggah penjualan</a><p class="h" style="margin:10px 0 0">Pencapaian di halaman ini berubah setelah rekap SPG cabang diperbarui. Mohon unggah hanya file penjualan Anda sendiri.</p></section>';
   $('meBox').innerHTML=upc+ks.map(function(k){var x=detailHTML(k);return x?'<section class="c">'+x+'</section>':''}).join('')||'<section class="c"><p class="h">Belum ada data target untuk akun ini.</p></section>';
 }
 function applyTab(){
