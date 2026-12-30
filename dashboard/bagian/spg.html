@@ -258,7 +258,7 @@ function detailHTML(k){
       var perBarang=tq>0||/SEH/i.test(tp)||/NANOAL|SETRIKA/i.test(String(x[5]));if(ada&&(perBarang?!items.length:om===null))blm=true;if(blm)kosong++;
       var sc=Math.min(1,pf!==null?pf:p);if(x[7]&&!blm){sk+=x[7]*sc;bs+=x[7]}
       var kn,tg,ca;
-      if(tq){kn=tp;tg=tq+' unit';ca=fq===null?'–':fq+' unit'}
+      if(tq){kn=String(x[6]||'').trim()?tp:'Unit '+x[1];tg=tq+' unit';ca=fq===null?'–':fq+' unit'}
       else if(/NANOAL|SETRIKA/i.test(String(x[5]))){kn=String(x[5]);tg=x[4]?rp(x[4]):'–';ca=fo===null?'–':rp(fo)+' ('+fq+' unit)'}
       else if(/SEH/i.test(tp)){kn=tp;tg=x[4]?rp(x[4]):'–';ca=fo===null?'–':rp(fo)+' ('+fq+' unit)'}
       else{kn='Omset '+x[1];tg=rp(x[2]);ca=om?rp(om):'–'}
